@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Личный кабинет покупателя: статус заявки, подобранные позиции, итог и скачивание счёта. Прототип на учебных данных.">
+  <title>Заявка З-2026-0417 — кабинет покупателя · ТехноСнаб Трейд</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231e40af'/%3E%3Cpath d='M8 11h16M8 16h16M8 21h10' stroke='white' stroke-width='2.5' stroke-linecap='round'/%3E%3C/svg%3E">
+</head>
+<body>
+
+  <!-- Шапка -->
+  <header class="topbar">
+    <div class="container topbar__inner">
+      <a class="brand" href="#" aria-label="ТехноСнаб Трейд — на главную">
+        <span class="brand__mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" width="32" height="32"><rect width="32" height="32" rx="7" fill="#1e40af"/><path d="M8 11h16M8 16h16M8 21h10" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/></svg>
+        </span>
+        <span class="brand__text">
+          <strong>ТехноСнаб&nbsp;Трейд</strong>
+          <span>личный кабинет покупателя</span>
+        </span>
+      </a>
+      <div class="topbar__buyer" title="Организация, для которой оформлена заявка">
+        <span class="topbar__buyer-label">Организация</span>
+        <strong id="topBuyerName">—</strong>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- Заголовок заявки -->
+    <section class="order-head" aria-labelledby="orderTitle">
+      <div class="order-head__main">
+        <p class="order-head__eyebrow">Входящая заявка</p>
+        <h1 id="orderTitle">Заявка №&nbsp;<span id="orderNumber">—</span></h1>
+        <p class="order-head__meta">
+          <span id="orderDate">—</span>
+          <span class="dot" aria-hidden="true">·</span>
+          <span>обновлена <span id="orderUpdated">—</span></span>
+        </p>
+      </div>
+      <div class="order-head__status">
+        <span class="pill pill--lg" id="headPill">—</span>
+        <p class="order-head__manager" id="orderManager">—</p>
+      </div>
+    </section>
+
+    <!-- Карточка статуса обработки -->
+    <section class="card status-card" aria-labelledby="statusTitle">
+      <div class="status-card__top">
+        <div class="status-card__text">
+          <div class="status-card__badges">
+            <span class="pill" id="stagePill">Этап</span>
+            <span class="pill pill--accent" id="actionPill" hidden>Требуется ваше действие</span>
+          </div>
+          <h2 id="statusTitle">—</h2>
+          <p class="status-card__lead" id="statusLead">—</p>
+        </div>
+        <div class="status-card__progress" id="progressWrap">
+          <div class="progress-meta">
+            <span>Подобрано позиций</span>
+            <strong id="progressLabel">—</strong>
+          </div>
+          <div class="progress" role="progressbar" aria-valuemin="0" aria-valuemax="10" aria-valuenow="0" id="progressBar">
+            <div class="progress__fill" id="progressFill"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Этапы обработки -->
+      <ol class="stepper" id="stepper" aria-label="Этапы обработки заявки"></ol>
+
+      <!-- Что дальше -->
+      <div class="next-box" id="nextBox">
+        <span class="next-box__icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </span>
+        <div>
+          <strong>Что дальше</strong>
+          <p id="nextText">—</p>
+        </div>
+        <div class="next-box__actions" id="nextActions" hidden>
+          <!-- кнопки действий добавляет app.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Итоги, счёт, оплата -->
+    <section class="summary" aria-label="Итоги по заявке">
+      <div class="card summary__card">
+        <p class="summary__label">Итого по подобранным позициям</p>
+        <p class="summary__value" id="totalValue">—</p>
+        <p class="summary__sub" id="totalSub">—</p>
+        <p class="summary__note" id="totalNote">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-5M12 8h.01"/></svg>
+          <span id="totalNoteText">—</span>
+        </p>
+      </div>
+
+      <div class="card summary__card">
+        <p class="summary__label">Счёт</p>
+        <div class="invoice-box" id="invoiceBox">
+          <p class="invoice-box__placeholder" id="invoicePlaceholder">—</p>
+          <a class="btn btn--primary btn--block" id="invoiceBtn" href="#" hidden download>
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>
+            <span id="invoiceBtnText">Скачать счёт (PDF)</span>
+          </a>
+          <p class="invoice-box__hint" id="invoiceHint">—</p>
+        </div>
+      </div>
+
+      <div class="card summary__card">
+        <p class="summary__label">Оплата <span class="summary__label-dim">— отдельно от обработки заявки</span></p>
+        <p class="pay-title" id="payTitle">—</p>
+        <p class="pay-note" id="payNote">—</p>
+      </div>
+    </section>
+
+    <!-- Товарные позиции -->
+    <section class="items" aria-labelledby="itemsTitle">
+      <div class="items__head">
+        <h2 id="itemsTitle">Товарные позиции</h2>
+        <div class="legend" aria-hidden="true">
+          <span class="legend__item"><span class="legend__swatch legend__swatch--req"></span>ваша заявка</span>
+          <span class="legend__item"><span class="legend__swatch legend__swatch--offer"></span>предложение поставщика</span>
+        </div>
+      </div>
+      <div id="itemsList"></div>
+    </section>
+
+    <!-- Реквизиты -->
+    <section class="reqs" aria-labelledby="reqsTitle">
+      <div class="card reqs__card">
+        <h2 id="reqsTitle">Реквизиты</h2>
+        <div class="reqs__grid">
+          <div class="reqs__block">
+            <h3>Покупатель и плательщик</h3>
+            <dl id="buyerFields"></dl>
+          </div>
+          <div class="reqs__block">
+            <h3>Поставщик услуг по заявке</h3>
+            <dl id="sellerFields"></dl>
+            <h3 class="reqs__block-gap">Ваш менеджер</h3>
+            <dl id="managerFields"></dl>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <p>Прототип «Кабинет покупателя» · все данные учебные · ТехноСнаб Трейд, 2026</p>
+      <p class="footer__hint">Состояния заявки переключаются в <strong>демо-панели</strong> справа внизу</p>
+    </footer>
+  </main>
+
+  <!-- Демо-панель: способ демонстрации состояний -->
+  <div class="demo" id="demo">
+    <button class="demo__toggle" id="demoToggle" aria-expanded="false" aria-controls="demoPanel">
+      <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.87l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.7 1.7 0 0 0-1.87-.34 1.7 1.7 0 0 0-1 1.55V21a2 2 0 1 1-4 0v-.11a1.7 1.7 0 0 0-1-1.55 1.7 1.7 0 0 0-1.87.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.7 1.7 0 0 0 .34-1.87 1.7 1.7 0 0 0-1.55-1H3a2 2 0 1 1 0-4h.11a1.7 1.7 0 0 0 1.55-1 1.7 1.7 0 0 0-.34-1.87l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.7 1.7 0 0 0 1.87.34h.01a1.7 1.7 0 0 0 1-1.55V3a2 2 0 1 1 4 0v.11a1.7 1.7 0 0 0 1 1.55h.01a1.7 1.7 0 0 0 1.87-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.7 1.7 0 0 0-.34 1.87v.01a1.7 1.7 0 0 0 1.55 1H21a2 2 0 1 1 0 4h-.11a1.7 1.7 0 0 0-1.55 1z"/></svg>
+      Демо-состояния
+    </button>
+    <div class="demo__panel" id="demoPanel" hidden>
+      <div class="demo__head">
+        <strong>Демо-панель</strong>
+        <span>выберите состояние заявки</span>
+      </div>
+      <div class="demo__list" id="demoList" role="group" aria-label="Состояния заявки"></div>
+      <p class="demo__foot">Прототип: состояния переключаются вручную, в рабочей системе их двигают сотрудники и события оплаты.</p>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
